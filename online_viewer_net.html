@@ -1,0 +1,58 @@
+<!DOCTYPE html><html>
+<head>
+<title>Lens Power Converter</title>
+<style>
+  body { font-family: Arial, sans-serif; margin: 20px; background: #f4f4f4; }
+  .container { max-width: 400px; margin: auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+  h2 { text-align: center; }
+  label { display: block; margin-top: 10px; font-weight: bold; }
+  input { width: 100%; padding: 8px; margin-top: 5px; border: 1px solid #ccc; border-radius: 5px; }
+  button { margin-top: 15px; padding: 10px; width: 100%; background: #28a745; color: white; border: none; border-radius: 5px; font-size: 16px; cursor: pointer; }
+  button:hover { background: #218838; }
+  .output { background: #eef; padding: 10px; margin-top: 15px; border-radius: 5px; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h2>Lens Power Converter</h2>
+  <label>Sphere (Dist)</label>
+  <input type="number" id="sphere" step="0.25"><label>Cylinder (Dist)</label> <input type="number" id="cyl" step="0.25">
+
+<label>Axis (Dist)</label> <input type="number" id="axis" min="0" max="180">
+
+<label>Add Power</label> <input type="number" id="add" step="0.25">
+
+<button onclick="convertPower()">Convert</button>
+
+  <div class="output" id="result"></div>
+</div><script>
+function formatSign(num) {
+  return (num > 0 ? "+" : "") + num.toFixed(2);
+}
+
+function convertPower() {
+  let sph = parseFloat(document.getElementById("sphere").value) || 0;
+  let cyl = parseFloat(document.getElementById("cyl").value) || 0;
+  let axis = parseFloat(document.getElementById("axis").value) || 0;
+  let add = parseFloat(document.getElementById("add").value) || 0;
+
+  // Minus to Plus Cylinder Conversion
+  let plusSph = sph + cyl;
+  let plusCyl = -cyl;
+  let plusAxis = axis + 90;
+  if (plusAxis > 180) plusAxis -= 180;
+
+  // Addition Transport (Near)
+  let nearSph = sph + add;
+  let nearCyl = cyl;
+  let nearAxis = axis;
+
+  document.getElementById("result").innerHTML = `
+    <b>Minus → Plus Cylinder:</b><br>
+    Sphere: ${formatSign(plusSph)}, Cyl: ${formatSign(plusCyl)}, Axis: ${plusAxis}°<br><br>
+    <b>Distance → Near:</b><br>
+    Sphere: ${formatSign(nearSph)}, Cyl: ${formatSign(nearCyl)}, Axis: ${nearAxis}°
+  `;
+}
+</script></body>
+</html>
